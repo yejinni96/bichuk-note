@@ -57,29 +57,27 @@ const IOS_PERMISSION_REQUEST = {
   allowSound: true,
 } as const;
 
-// bichuk-note-web/index.html 과 같은 색상 팔레트 (v6: 매트 블랙 + 웜 브라운/아이보리)
+// bichuk-note-web/index.html 과 같은 색상 팔레트
 const THEME = {
   light: {
     desk: '#E8E3D9',
     paper: '#FCFBF7',
-    ink: '#1C1E22',
+    ink: '#1E242B',
     inkQuiet: '#6A665E',
-    accent: '#8A6240',
-    solid: '#1C1E22',
-    onSolid: '#FAF8F4',
+    accent: '#234E70',
     border: 'rgba(120, 110, 95, 0.18)',
     fill: 'rgba(120, 110, 95, 0.09)',
+    onAccent: '#FCFBF7',
   },
   dark: {
     desk: '#11100E',
     paper: '#1C1B18',
-    ink: '#F2EFE9',
+    ink: '#EFECE6',
     inkQuiet: '#A59F94',
-    accent: '#C49A74',
-    solid: '#C49A74',
-    onSolid: '#1C1E22',
+    accent: '#7AB0DE',
     border: 'rgba(255, 248, 235, 0.12)',
     fill: 'rgba(255, 248, 235, 0.08)',
+    onAccent: '#11100E',
   },
 } as const;
 
@@ -640,10 +638,10 @@ export default function App() {
                 onPress={handleBannerAction}
                 style={({ pressed }) => [
                   styles.notifyBannerAction,
-                  { backgroundColor: theme.solid, opacity: pressed ? 0.8 : 1 },
+                  { backgroundColor: theme.accent, opacity: pressed ? 0.8 : 1 },
                 ]}
               >
-                <Text style={[styles.notifyBannerActionText, { color: theme.onSolid }]}>
+                <Text style={[styles.notifyBannerActionText, { color: theme.onAccent }]}>
                   {notifyBanner.granted ? '테스트 알림' : '알림 켜기'}
                 </Text>
               </Pressable>
@@ -715,10 +713,10 @@ export default function App() {
                   onPress={handleRetry}
                   style={({ pressed }) => [
                     styles.retryButton,
-                    { backgroundColor: theme.solid, opacity: pressed ? 0.8 : 1 },
+                    { backgroundColor: theme.accent, opacity: pressed ? 0.8 : 1 },
                   ]}
                 >
-                  <Text style={[styles.retryLabel, { color: theme.onSolid }]}>다시 시도</Text>
+                  <Text style={[styles.retryLabel, { color: theme.onAccent }]}>다시 시도</Text>
                 </Pressable>
                 <Text style={[styles.cardHint, { color: theme.inkQuiet }]}>
                   Wi-Fi 또는 모바일 데이터가 켜져 있는지 확인해 주세요.
