@@ -1,7 +1,7 @@
 {
   "name": "비축노트 - 우리 집 비상식량 관리",
   "short_name": "비축노트",
-  "description": "4인 가족·영유아·반려동물 맞춤 재난 비상식량 및 생존용품 관리 노트",
+  "description": "우리 집 구성원과 보관 공간에 맞춘 재난 비상식량 및 생존용품 관리 노트",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#E8E3D9",

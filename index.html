@@ -564,6 +564,7 @@ html, body {
   justify-content: center;
   cursor: pointer;
 }
+.step-btn svg.glyph { width: 16px; height: 16px; }
 .step-val { min-width: 24px; text-align: center; font-size: 1rem; font-weight: 700; }
 .days-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
 .day-pill {
@@ -666,10 +667,150 @@ html[data-native="app"] .native-only { display: block; }
 .notify-btn:active { opacity: .82; }
 .empty { text-align: center; padding: 28px 16px; font-size: .875rem; color: var(--ink-quiet); }
 
+/* ── v8 최초 실행 초기 설정 온보딩 ─────────────────────────── */
+.onboard-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: var(--desk);
+  display: none;
+  align-items: flex-start;
+  justify-content: center;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: calc(16px + env(safe-area-inset-top)) 12px calc(24px + env(safe-area-inset-bottom));
+}
+.onboard-backdrop.open { display: flex; }
+.onboard-card {
+  width: 100%;
+  max-width: 520px;
+  background: var(--paper);
+  border-radius: 20px;
+  padding: 22px 18px 20px;
+  box-shadow: 0 10px 30px rgb(0 0 0 / .12);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.onboard-head {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-bottom: 14px;
+  border-bottom: 1.5px solid var(--ink);
+}
+.onboard-brand {
+  font-family: Hahmlet, Pretendard, serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+.onboard-brand span {
+  font-family: Pretendard, sans-serif;
+  font-size: .8125rem;
+  font-weight: 600;
+  color: var(--accent);
+  vertical-align: middle;
+  margin-left: 4px;
+}
+.onboard-sub { margin: 0; font-size: .875rem; line-height: 1.45; color: var(--ink-quiet); }
+.onboard-section { display: flex; flex-direction: column; gap: 2px; }
+.onboard-step {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: Hahmlet, Pretendard, serif;
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 0 0 4px;
+}
+.step-no {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #FFFFFF;
+  font-family: Pretendard, sans-serif;
+  font-size: .75rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.onboard-hint {
+  margin-left: auto;
+  font-family: Pretendard, sans-serif;
+  font-size: .75rem;
+  font-weight: 600;
+  color: var(--ink-quiet);
+}
+.onboard-days { grid-template-columns: repeat(3, 1fr); }
+.onboard-summary {
+  margin-top: 8px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: .875rem;
+  font-weight: 700;
+  text-align: center;
+  line-height: 1.4;
+}
+.space-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 4px; }
+.space-chip {
+  appearance: none;
+  border: 1.5px solid var(--rule);
+  background: var(--fill);
+  color: var(--ink-quiet);
+  border-radius: 999px;
+  min-height: 40px;
+  padding: 0 14px;
+  font-family: inherit;
+  font-size: .8125rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  transition: transform 120ms ease-out, background 140ms ease-out, color 140ms ease-out, border-color 140ms ease-out;
+}
+.space-chip:active { transform: scale(.96); }
+.space-chip svg.glyph { width: 12px; height: 12px; display: none; }
+.space-chip.on { background: var(--accent); border-color: var(--accent); color: #FFFFFF; }
+.space-chip.on svg.glyph { display: block; }
+.onboard-space-note { font-size: .75rem; color: var(--ink-quiet); margin-top: 4px; }
+.onboard-space-note.warn { color: var(--amber); font-weight: 600; }
+.onboard-actions { display: flex; flex-direction: column; gap: 8px; margin-top: 2px; }
+.onboard-start { height: 50px; font-size: 1rem; border-radius: 12px; }
+.onboard-start:disabled { opacity: .45; cursor: not-allowed; }
+
+/* v8 설정 → 처음 설정 다시 열기 */
+.btn-reopen {
+  appearance: none;
+  width: 100%;
+  border: 1.5px dashed var(--ink-faint);
+  background: transparent;
+  color: var(--ink-quiet);
+  border-radius: 10px;
+  height: 44px;
+  font-family: inherit;
+  font-size: .875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.btn-reopen:active { transform: scale(.98); }
+.confirm-backdrop { z-index: 150; align-items: center; padding: 16px; }
+.confirm-backdrop .sheet { border-radius: 18px; margin-bottom: 0; max-width: 420px; }
+.confirm-text { margin: 0; font-size: .875rem; line-height: 1.55; color: var(--ink-quiet); }
+.confirm-text strong { color: var(--ink); }
+
 @media (min-width: 640px) {
   .wrap { padding-top: 22px; }
   .sheet { border-radius: 22px; margin-bottom: 24px; }
   .sheet-backdrop { align-items: center; }
+  .onboard-backdrop { align-items: center; padding: 24px 16px; }
 }
 </style>
 </head>
@@ -693,7 +834,7 @@ html[data-native="app"] .native-only { display: block; }
     <header class="note-head">
       <div>
         <h1 class="note-title">비축노트 <span style="font-family:Pretendard,sans-serif;font-size: .8125rem;font-weight:600;color:var(--accent);vertical-align:middle;margin-left:4px;">BeReady</span></h1>
-        <p class="note-meta" id="note-meta">4인 가족 · 14일 기준</p>
+        <p class="note-meta" id="note-meta">1인 가족 · 14일 기준</p>
       </div>
       <div class="head-btns">
         <button type="button" class="ink-btn" id="btn-setup">
@@ -872,13 +1013,114 @@ html[data-native="app"] .native-only { display: block; }
     <div class="sheet-actions">
       <button type="button" class="btn-primary" id="btn-save-setup">적용하기</button>
     </div>
+    <button type="button" class="btn-reopen" id="btn-reopen-onboarding">처음 설정 다시 열기</button>
+  </div>
+</div>
+
+<!-- v8 최초 실행 온보딩: 구성원 · 대비 기간 · 보관 공간 -->
+<div class="onboard-backdrop" id="onboard-backdrop" role="dialog" aria-modal="true" aria-labelledby="onboard-title">
+  <div class="onboard-card">
+    <header class="onboard-head">
+      <h1 class="onboard-brand" id="onboard-title">비축노트 <span>BeReady</span></h1>
+      <p class="onboard-sub">우리 집 구성원과 보관 공간에 맞춰 목록을 준비해 드려요</p>
+    </header>
+
+    <section class="onboard-section" id="ob-profile">
+      <h2 class="onboard-step"><span class="step-no">1</span>우리 집 구성원 &amp; 대비 기간</h2>
+      <div class="stepper-row">
+        <div>
+          <div class="stepper-label">성인</div>
+          <div class="stepper-sub">만 13세 이상</div>
+        </div>
+        <div class="stepper">
+          <button type="button" class="step-btn" data-ob-role="adults" data-delta="-1" aria-label="성인 줄이기"><svg class="glyph" aria-hidden="true"><use href="#glyph-minus"></use></svg></button>
+          <span class="step-val" id="ob-val-adults">1</span>
+          <button type="button" class="step-btn" data-ob-role="adults" data-delta="1" aria-label="성인 늘리기"><svg class="glyph" aria-hidden="true"><use href="#glyph-plus"></use></svg></button>
+        </div>
+      </div>
+      <div class="stepper-row">
+        <div>
+          <div class="stepper-label">어린이</div>
+          <div class="stepper-sub">만 3~12세</div>
+        </div>
+        <div class="stepper">
+          <button type="button" class="step-btn" data-ob-role="kids" data-delta="-1" aria-label="어린이 줄이기"><svg class="glyph" aria-hidden="true"><use href="#glyph-minus"></use></svg></button>
+          <span class="step-val" id="ob-val-kids">0</span>
+          <button type="button" class="step-btn" data-ob-role="kids" data-delta="1" aria-label="어린이 늘리기"><svg class="glyph" aria-hidden="true"><use href="#glyph-plus"></use></svg></button>
+        </div>
+      </div>
+      <div class="stepper-row">
+        <div>
+          <div class="stepper-label">영유아</div>
+          <div class="stepper-sub">만 0~2세 (파우치·기저귀 자동 반영)</div>
+        </div>
+        <div class="stepper">
+          <button type="button" class="step-btn" data-ob-role="infants" data-delta="-1" aria-label="영유아 줄이기"><svg class="glyph" aria-hidden="true"><use href="#glyph-minus"></use></svg></button>
+          <span class="step-val" id="ob-val-infants">0</span>
+          <button type="button" class="step-btn" data-ob-role="infants" data-delta="1" aria-label="영유아 늘리기"><svg class="glyph" aria-hidden="true"><use href="#glyph-plus"></use></svg></button>
+        </div>
+      </div>
+      <div class="stepper-row">
+        <div>
+          <div class="stepper-label">반려동물</div>
+          <div class="stepper-sub">강아지·고양이 (사료·이동장·위생용품 반영)</div>
+        </div>
+        <div class="stepper">
+          <button type="button" class="step-btn" data-ob-role="pets" data-delta="-1" aria-label="반려동물 줄이기"><svg class="glyph" aria-hidden="true"><use href="#glyph-minus"></use></svg></button>
+          <span class="step-val" id="ob-val-pets">0</span>
+          <button type="button" class="step-btn" data-ob-role="pets" data-delta="1" aria-label="반려동물 늘리기"><svg class="glyph" aria-hidden="true"><use href="#glyph-plus"></use></svg></button>
+        </div>
+      </div>
+      <div style="margin-top:8px;">
+        <label class="field-label">비축 목표 기간</label>
+        <div class="days-grid onboard-days" id="ob-days" role="group" aria-label="비축 목표 기간">
+          <button type="button" class="day-pill" data-days="7">7일</button>
+          <button type="button" class="day-pill" data-days="14">14일</button>
+          <button type="button" class="day-pill" data-days="30">30일</button>
+        </div>
+      </div>
+      <div class="onboard-summary" id="ob-summary" aria-live="polite">1인 가족 · 14일 · 권장 식수 약 28L</div>
+    </section>
+
+    <section class="onboard-section" id="ob-spaces-section">
+      <h2 class="onboard-step"><span class="step-no">2</span>비상물품 보관 공간 선택 <span class="onboard-hint">1개 이상</span></h2>
+      <div class="space-chips" id="ob-space-chips"></div>
+      <div class="zone-add-row">
+        <input class="input" id="inp-ob-space" type="text" maxlength="24" placeholder="예: 창고, 작은방 수납장" aria-label="직접 추가할 보관 공간 이름">
+        <button type="button" class="zone-add-btn" id="btn-ob-add-space">+ 직접 추가</button>
+      </div>
+      <div class="onboard-space-note" id="ob-space-note">보관 공간 3곳 선택됨</div>
+    </section>
+
+    <div class="onboard-actions">
+      <button type="button" class="btn-primary onboard-start" id="btn-ob-start">비축노트 시작하기</button>
+    </div>
+  </div>
+</div>
+
+<!-- v8 처음 설정 다시 열기 확인 -->
+<div class="sheet-backdrop confirm-backdrop" id="reset-confirm-backdrop" role="dialog" aria-modal="true" aria-labelledby="reset-confirm-title">
+  <div class="sheet">
+    <div class="sheet-head">
+      <h2 class="sheet-title" id="reset-confirm-title">처음 설정 다시 열기</h2>
+      <button type="button" class="icon-btn" id="reset-confirm-close" aria-label="닫기">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg>
+      </button>
+    </div>
+    <p class="confirm-text">처음 설정을 다시 열면 지금까지 체크한 품목, 직접 적은 물품, 보관 공간이 <strong>모두 초기화</strong>돼요. 처음부터 다시 설정할까요?</p>
+    <div class="sheet-actions">
+      <button type="button" class="btn-danger" id="btn-reset-cancel">취소</button>
+      <button type="button" class="btn-primary" id="btn-reset-confirm">초기화하고 다시 설정</button>
+    </div>
   </div>
 </div>
 
 <script>
 (function() {
-  const DEFAULT_PROFILE = { adults: 2, kids: 1, infants: 1, pets: 0, days: 14 };
-  const DEFAULT_ZONES = [
+  // v8: 신규 사용자 중립 기본값 (특정 가족 구성 하드코딩 없음)
+  const DEFAULT_PROFILE = { adults: 1, kids: 0, infants: 0, pets: 0, days: 14 };
+  // v7 이전부터 저장된 데이터를 가진 기존 사용자 전용 레거시 보관장소 — 신규 온보딩 사용자에게는 절대 노출되지 않아요.
+  const LEGACY_DEFAULT_ZONES = [
     { id: "living", label: "거실 팬트리", tab: "food", notice: "회전칸(3~6개월): 손이 잘 닿아 주말 간식·한 끼로 먼저 먹고 채우는 곳이에요." },
     { id: "piano", label: "피아노방 수납장", tab: "food", notice: "장기 보관칸(1~3년): 무거운 즉석밥·통조림은 아래칸, 상비약·부탄가스는 아이 손 안 닿는 위칸에 두세요." },
     { id: "fridge_top", label: "냉장고 위", tab: "food", notice: "무거운 생수·캔은 피하고 가벼운 라면·누룽지·일회용품만 올리세요." },
@@ -889,6 +1131,20 @@ html[data-native="app"] .native-only { display: block; }
     { id: "home_gear", label: "집 안 정전·단수 대비", tab: "gear", notice: "집에서 버틸 때 꼭 필요한 정전·화재·위생 대비 용품이에요." },
     { id: "pet_gear", label: "반려동물 대피 · 위생", tab: "gear", requiresPets: true, notice: "재난 시 낯선 소음에 놀라 달아날 수 있으니 이동장·리드줄·인식표를 한곳에 묶어두세요." }
   ];
+
+  // v8: 온보딩에서 고르는 범용 보관 공간 프리셋 9종 (기본 3곳 선택)
+  const PRESET_SPACES = [
+    { id: "sp_pantry", label: "주방 팬트리", notice: "손이 잘 닿아 먼저 먹고 채우는 회전칸이에요. 유통기한 짧은 것부터 앞에 두세요." },
+    { id: "sp_living", label: "거실 수납장", notice: "가족이 가장 먼저 꺼내기 쉬운 곳이에요. 간식·즉석밥·상비약을 두기 좋아요." },
+    { id: "sp_veranda", label: "베란다", notice: "온도 변화가 있어 생수·통조림·라면처럼 오래 가는 것 위주로 두세요." },
+    { id: "sp_entry", label: "현관 신발장", notice: "집을 급히 나갈 때 바로 챙기는 대피 배낭·손전등·호루라기를 두세요." },
+    { id: "sp_closet", label: "안방 옷장", notice: "담요·우비·상비약처럼 아이 손이 닿지 않게 둘 것을 보관하세요." },
+    { id: "sp_fridge_top", label: "냉장고 위", notice: "무거운 생수·캔은 피하고 가벼운 라면·누룽지·일회용품만 올리세요." },
+    { id: "sp_washer_top", label: "세탁기 위", notice: "습기·진동 때문에 식품은 피하고 휴지·물티슈·빈 물통만 보관하세요." },
+    { id: "sp_utility", label: "다용도실", notice: "청소·비식품·큰 물통처럼 부피 있는 것을 두기 좋아요. 습기엔 밀폐 보관하세요." },
+    { id: "sp_trunk", label: "차량 트렁크", notice: "집 밖으로 이동할 때 쓰는 담요·우비·대피용품을 두기 좋아요." }
+  ];
+  const DEFAULT_SELECTED_SPACE_IDS = ["sp_pantry", "sp_living", "sp_veranda"];
 
   // 쿠팡 파트너스 단축 URL (2026-12-20 쿠팡 파트너스 상품 링크 / 간편 링크에서 생성)
   const COUPANG_FALLBACK_URL = "https://link.coupang.com/a/jDfGqPTzPg";
@@ -1135,11 +1391,16 @@ html[data-native="app"] .native-only { display: block; }
   const CUSTOM_KEY = "ef_custom_items";
   const ITEM_PREFIX = "ef_item_";
   const FONT_KEY = "bichuk_font_scale";
+  const SPACES_KEY = "ef_spaces";
+  const ONBOARDING_KEY = "onboardingDone";
 
   let activeTab = sessionStorage.getItem("ef_tab") || "food";
   let activeFilter = sessionStorage.getItem("ef_filter_" + activeTab) || "all";
   let editingId = null;
   let draftProfile = null;
+  let obProfile = null;
+  let obCustomSpaces = [];
+  let obSelected = [];
 
   // ── 네이티브 앱(Expo WebView) 유통기한 알림 브릿지 ───────────────────────────
   // window.ReactNativeWebView 가 있는 앱 안에서만 동작합니다.
@@ -1218,12 +1479,58 @@ html[data-native="app"] .native-only { display: block; }
     } catch (e) { return Object.assign({}, DEFAULT_PROFILE); }
   }
 
+  // ── v8: 최초 실행 온보딩 · 보관 공간(space) 모드 ──────────────────────────
+  function isSpaceMode() {
+    try { return localStorage.getItem(ONBOARDING_KEY) === "true"; } catch (e) { return false; }
+  }
+
+  // v7 이전부터 쓰던 데이터가 하나라도 있으면 온보딩을 건너뛰고 기존 화면을 그대로 지켜요.
+  function hasExistingNoteData() {
+    try {
+      if (localStorage.getItem(PROFILE_KEY) || localStorage.getItem(ZONES_KEY) || localStorage.getItem(CUSTOM_KEY)) return true;
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (k && k.indexOf(ITEM_PREFIX) === 0) return true;
+      }
+    } catch (e) {}
+    return false;
+  }
+
+  function loadSpaces() {
+    try {
+      const raw = localStorage.getItem(SPACES_KEY);
+      const arr = raw ? JSON.parse(raw) : [];
+      if (!Array.isArray(arr)) return [];
+      return arr.filter(s => s && s.id && s.label).map(s => ({
+        id: s.id,
+        label: s.label,
+        notice: s.notice || "",
+        tab: "both",
+        both: true,
+        space: true,
+        custom: !!s.custom
+      }));
+    } catch (e) { return []; }
+  }
+
+  function saveSpaces(list) {
+    const clean = list.map(s => ({ id: s.id, label: s.label, notice: s.notice || "", custom: !!s.custom }));
+    localStorage.setItem(SPACES_KEY, JSON.stringify(clean));
+  }
+
   function loadZones() {
+    if (isSpaceMode()) return loadSpaces();
     try {
       const raw = localStorage.getItem(ZONES_KEY);
       const custom = raw ? JSON.parse(raw) : [];
-      return DEFAULT_ZONES.concat(custom);
-    } catch (e) { return DEFAULT_ZONES.slice(); }
+      return LEGACY_DEFAULT_ZONES.concat(custom);
+    } catch (e) { return LEGACY_DEFAULT_ZONES.slice(); }
+  }
+
+  function zonesForTab(tab) {
+    const all = loadZones();
+    if (isSpaceMode()) return all;
+    return all.filter(z => (z.tab || "food") === tab || z.custom);
   }
 
   function loadCustomDefs() {
@@ -1250,16 +1557,102 @@ html[data-native="app"] .native-only { display: block; }
     localStorage.setItem(ITEM_PREFIX + id, JSON.stringify(next));
   }
 
+  // v8: 품목 성격(식수/식량/간식·영유아/위생·구급/비상도구·대피/집 안 대비/반려동물)별 보관 공간 선호도.
+  // 선호도는 균형이 같은 때의 순서를 정할 때만 쓰고, 실제 배정은 선택한 공간 전체의 개수가 균형을 이루도록 해요.
+  const ITEM_TRAITS = {
+    water_2l: "water", water_500ml: "water",
+    sterilized_milk: "snack", pouch_porridge: "snack", fruit_puree: "snack",
+    cup_porridge: "food", laver: "food",
+    kids_snacks: "snack", energy_bar: "snack",
+    instant_rice: "food", tuna_can: "food", ham_can: "food", jangjorim_can: "food",
+    fruit_corn_can: "food", nuts_pb: "food", ors_powder: "care", kids_vitamins: "snack",
+    kids_meds: "care", butane_burner: "home",
+    nurungji_biscuit: "light", ramen: "light", disposables: "light",
+    wet_wipes: "nonfood", water_bag: "nonfood",
+    gear_battery: "evac", gear_light: "evac", gear_radio: "evac", gear_docs: "evac",
+    gear_diaper: "evac", gear_warm: "evac", gear_safety: "evac",
+    gear_toilet: "home", gear_fire: "home",
+    pet_dry_food: "pet", pet_wet_food: "pet", pet_water: "pet",
+    pet_carrier: "evac", pet_pads: "pet", pet_bowl_photo: "evac"
+  };
+  const TRAIT_BY_LEGACY_ZONE = {
+    shelter: "water", living: "snack", piano: "food", fridge_top: "light",
+    washer_top: "nonfood", gobag: "evac", home_gear: "home", pet_food: "pet", pet_gear: "evac"
+  };
+  const SPACE_AFFINITY = {
+    water: { sp_veranda: .6, sp_utility: .6, sp_pantry: .5, sp_living: .25, sp_closet: .15, sp_trunk: .2, sp_entry: .1 },
+    food: { sp_pantry: .6, sp_veranda: .4, sp_utility: .35, sp_living: .3, sp_fridge_top: .15, sp_closet: .15, sp_entry: .1, sp_trunk: .2 },
+    snack: { sp_pantry: .55, sp_living: .5, sp_fridge_top: .2, sp_veranda: .15, sp_utility: .15, sp_closet: .1 },
+    light: { sp_fridge_top: .6, sp_pantry: .4, sp_living: .3, sp_veranda: .2, sp_utility: .2 },
+    care: { sp_living: .4, sp_closet: .45, sp_pantry: .3, sp_washer_top: .35, sp_utility: .25 },
+    nonfood: { sp_washer_top: .65, sp_utility: .45, sp_veranda: .3, sp_living: .15, sp_closet: .2 },
+    evac: { sp_entry: .65, sp_closet: .4, sp_trunk: .55, sp_living: .15, sp_utility: .15 },
+    home: { sp_utility: .55, sp_veranda: .4, sp_living: .3, sp_closet: .2, sp_washer_top: .2, sp_entry: .2 },
+    pet: { sp_utility: .45, sp_veranda: .4, sp_living: .2, sp_trunk: .3, sp_pantry: .2 }
+  };
+
+  function getItemTrait(def) {
+    if (ITEM_TRAITS[def.id]) return ITEM_TRAITS[def.id];
+    if (def.isCustom) return "food";
+    return TRAIT_BY_LEGACY_ZONE[def.zone] || "food";
+  }
+
+  // 선택한 공간 목록에 품목을 균형 있게 배정: 직접 지정한 품목은 그대로 두고,
+  // 나머지는 (배정된 개수 - 성격 선호도)가 가장 낮은 공간부터 차례대로 채워요.
+  // 공간이 1개면 전부 그곳으로, 2곳 이상이면 모든 공간이 최소 1개 이상을 갖게 돼요.
+  function assignSpaceZones(items, spaces) {
+    const valid = {};
+    const counts = {};
+    spaces.forEach(s => { valid[s.id] = true; counts[s.id] = 0; });
+    const result = {};
+    items.forEach(item => {
+      if (item._zoneManual && valid[item.zone]) {
+        result[item.id] = item.zone;
+        counts[item.zone] += 1;
+      }
+    });
+    items.forEach(item => {
+      if (result[item.id]) return;
+      const aff = SPACE_AFFINITY[getItemTrait(item)] || {};
+      let best = null;
+      let bestScore = Infinity;
+      spaces.forEach(s => {
+        const score = counts[s.id] - (aff[s.id] || 0);
+        if (score < bestScore - 1e-9) { bestScore = score; best = s; }
+      });
+      result[item.id] = best.id;
+      counts[best.id] += 1;
+    });
+    return result;
+  }
+
   function getAllItems(profile, tab) {
+    const spaceMode = isSpaceMode();
+    const spaces = spaceMode ? loadSpaces() : [];
+    const spaceIds = {};
+    spaces.forEach(s => { spaceIds[s.id] = true; });
+
     const custom = loadCustomDefs().map(d => Object.assign({ isCustom: true, tab: d.tab || "food" }, d));
-    return DEFAULT_ITEMS.concat(custom).map(def => {
+    const items = DEFAULT_ITEMS.concat(custom).map(def => {
       if ((def.tab || "food") !== tab) return null;
-      if (def.requiresInfants && profile.infants === 0) return null;
-      if (def.requiresChildren && (profile.kids + profile.infants) === 0) return null;
+      // 인원이 0인 전용 품목은 목록에서 제외 (1인·부부 가구에 이유식·기저귀·사료가 뜨지 않도록)
+      if (def.requiresInfants && (profile.infants || 0) === 0) return null;
+      if (def.requiresChildren && ((profile.kids || 0) + (profile.infants || 0)) === 0) return null;
       if (def.requiresPets && (profile.pets || 0) === 0) return null;
       const st = loadState(def.id);
       if (st.deleted) return null;
       const autoQty = def.calc ? def.calc(profile) : (def.qty || "");
+      let zone = st.zone || def.zone;
+      let zoneManual = false;
+      if (spaceMode) {
+        if (st.zone && spaceIds[st.zone]) {
+          zoneManual = true;                      // 물품 수정 시 사용자가 직접 고른 공간
+        } else if (def.isCustom && spaceIds[def.zone]) {
+          zoneManual = true;                      // 직접 적은 물품의 지정 공간
+        } else {
+          zone = null;                            // 아래에서 자동 배정
+        }
+      }
       return Object.assign({}, def, {
         checked: !!st.checked,
         exp: st.exp || "",
@@ -1267,9 +1660,16 @@ html[data-native="app"] .native-only { display: block; }
         name: st.name || def.name,
         qty: st.customQty !== undefined && st.customQty !== "" ? st.customQty : autoQty,
         customQty: st.customQty || "",
-        zone: st.zone || def.zone
+        zone: zone,
+        _zoneManual: zoneManual
       });
     }).filter(Boolean);
+
+    if (spaceMode && spaces.length) {
+      const assignment = assignSpaceZones(items, spaces);
+      items.forEach(item => { item.zone = assignment[item.id]; });
+    }
+    return items;
   }
 
   function getExpStatus(expStr) {
@@ -1316,11 +1716,15 @@ html[data-native="app"] .native-only { display: block; }
   function render() {
     renderTabs();
     const profile = loadProfile();
+    const spaceMode = isSpaceMode();
     const allZones = loadZones();
-    const tabZones = allZones.filter(z => {
-      if (z.requiresPets && (profile.pets || 0) === 0) return false;
-      return (z.tab || "food") === activeTab || z.custom;
-    });
+    // 공간 모드(온보딩 완료): 사용자가 고른 공간만 노출. 레거시: 기존 탭별 보관장소 규칙 유지.
+    const tabZones = spaceMode
+      ? allZones
+      : allZones.filter(z => {
+          if (z.requiresPets && (profile.pets || 0) === 0) return false;
+          return (z.tab || "food") === activeTab || z.custom;
+        });
     const zoneMap = {};
     tabZones.forEach(z => { zoneMap[z.id] = z; });
 
@@ -1340,11 +1744,11 @@ html[data-native="app"] .native-only { display: block; }
     const recWater = Math.ceil((profile.adults * 2 + profile.kids * 1.5 + profile.infants * 1.2) * profile.days);
 
     document.getElementById("note-meta").textContent =
-      totalPeople + "인 가족 (성인 " + profile.adults +
+      totalPeople + "인 가족 · 성인 " + profile.adults +
       (profile.kids ? " · 어린이 " + profile.kids : "") +
       (profile.infants ? " · 영유아 " + profile.infants : "") +
       (profile.pets ? " · 반려동물 " + profile.pets : "") +
-      ") · " + profile.days + "일 기준";
+      " · " + profile.days + "일 기준";
 
     const pct = items.length ? Math.round((doneCount / items.length) * 100) : 0;
     document.getElementById("hero-done").textContent = doneCount;
@@ -1389,6 +1793,11 @@ html[data-native="app"] .native-only { display: block; }
 
     if (filtered.length === 0) {
       container.innerHTML = '<div class="empty">해당하는 항목이 없어요.</div>';
+      return;
+    }
+
+    if (!tabZones.length) {
+      container.innerHTML = '<div class="empty">보관 공간이 없어요. 설정에서 보관 공간을 추가해 주세요.</div>';
       return;
     }
 
@@ -1528,7 +1937,7 @@ html[data-native="app"] .native-only { display: block; }
   function populateZoneSelect(selectedId) {
     const sel = document.getElementById("inp-zone");
     sel.innerHTML = "";
-    const zones = loadZones().filter(z => (z.tab || "food") === activeTab || z.custom);
+    const zones = zonesForTab(activeTab);
     zones.forEach(z => {
       const opt = document.createElement("option");
       opt.value = z.id;
@@ -1544,8 +1953,8 @@ html[data-native="app"] .native-only { display: block; }
     document.getElementById("inp-name").value = item ? item.name : "";
     document.getElementById("inp-qty").value = item ? (item.isCustom ? item.qty : item.customQty) : "";
     document.getElementById("inp-qty").placeholder = item && !item.isCustom ? "자동: " + item.qty : "예: 10팩";
-    const tabZones = loadZones().filter(z => (z.tab || "food") === activeTab || z.custom);
-    const defaultZone = presetZone || (tabZones.some(z => z.id === activeFilter) ? activeFilter : tabZones[0].id);
+    const tabZones = zonesForTab(activeTab);
+    const defaultZone = presetZone || (tabZones.some(z => z.id === activeFilter) ? activeFilter : (tabZones[0] ? tabZones[0].id : ""));
     populateZoneSelect(item ? item.zone : defaultZone);
     document.getElementById("inp-exp").value = item ? (item.exp || "") : "";
     document.getElementById("inp-note").value = item ? (item.note || "") : "";
@@ -1576,7 +1985,7 @@ html[data-native="app"] .native-only { display: block; }
     document.getElementById("val-kids").textContent = draftProfile.kids;
     document.getElementById("val-infants").textContent = draftProfile.infants;
     document.getElementById("val-pets").textContent = draftProfile.pets || 0;
-    document.querySelectorAll(".day-pill").forEach(btn => {
+    document.querySelectorAll("#setup-backdrop .day-pill").forEach(btn => {
       btn.classList.toggle("active", parseInt(btn.dataset.days, 10) === draftProfile.days);
     });
   }
@@ -1612,8 +2021,9 @@ html[data-native="app"] .native-only { display: block; }
     if (e.target.id === "setup-backdrop") closeSetup();
   });
 
-  document.querySelectorAll(".step-btn").forEach(btn => {
+  document.querySelectorAll("#setup-backdrop .step-btn").forEach(btn => {
     btn.addEventListener("click", () => {
+      if (!draftProfile) return;
       const role = btn.dataset.role;
       const delta = parseInt(btn.dataset.delta, 10);
       const min = role === "adults" ? 1 : 0;
@@ -1622,8 +2032,9 @@ html[data-native="app"] .native-only { display: block; }
     });
   });
 
-  document.querySelectorAll(".day-pill").forEach(btn => {
+  document.querySelectorAll("#setup-backdrop .day-pill").forEach(btn => {
     btn.addEventListener("click", () => {
+      if (!draftProfile) return;
       draftProfile.days = parseInt(btn.dataset.days, 10);
       syncSetupUI();
     });
@@ -1632,6 +2043,15 @@ html[data-native="app"] .native-only { display: block; }
   document.getElementById("btn-add-zone").addEventListener("click", () => {
     const val = document.getElementById("inp-new-zone").value.trim();
     if (!val) return;
+    if (isSpaceMode()) {
+      const spaces = loadSpaces();
+      if (spaces.some(s => s.label === val)) return;
+      spaces.push({ id: "z_" + Date.now(), label: val, notice: "", custom: true });
+      saveSpaces(spaces);
+      document.getElementById("inp-new-zone").value = "";
+      render();
+      return;
+    }
     let customZones = [];
     try {
       const raw = localStorage.getItem(ZONES_KEY);
@@ -1682,6 +2102,173 @@ html[data-native="app"] .native-only { display: block; }
     syncExpirations(true);
   });
 
+  // ── v8: 최초 실행 10초 초기 설정 온보딩 ───────────────────────────────────
+  function syncOnboardingUI() {
+    if (!obProfile) return;
+    document.getElementById("ob-val-adults").textContent = obProfile.adults;
+    document.getElementById("ob-val-kids").textContent = obProfile.kids;
+    document.getElementById("ob-val-infants").textContent = obProfile.infants;
+    document.getElementById("ob-val-pets").textContent = obProfile.pets;
+    document.querySelectorAll("#ob-days .day-pill").forEach(btn => {
+      const on = parseInt(btn.dataset.days, 10) === obProfile.days;
+      btn.classList.toggle("active", on);
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+
+    const totalPeople = obProfile.adults + obProfile.kids + obProfile.infants;
+    const recWater = Math.ceil((obProfile.adults * 2 + obProfile.kids * 1.5 + obProfile.infants * 1.2) * obProfile.days);
+    document.getElementById("ob-summary").textContent =
+      totalPeople + "인 가족" +
+      (obProfile.pets ? " · 반려동물 " + obProfile.pets + "마리" : "") +
+      " · " + obProfile.days + "일 · 권장 식수 약 " + recWater + "L";
+
+    const wrap = document.getElementById("ob-space-chips");
+    wrap.innerHTML = "";
+    PRESET_SPACES.concat(obCustomSpaces).forEach(space => {
+      const on = obSelected.indexOf(space.id) !== -1;
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "space-chip" + (on ? " on" : "");
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+      btn.dataset.spaceId = space.id;
+      btn.innerHTML = '<svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg>';
+      btn.appendChild(document.createTextNode(space.label));
+      btn.addEventListener("click", () => {
+        const idx = obSelected.indexOf(space.id);
+        if (idx === -1) obSelected.push(space.id);
+        else obSelected.splice(idx, 1);
+        syncOnboardingUI();
+      });
+      wrap.appendChild(btn);
+    });
+
+    const noteEl = document.getElementById("ob-space-note");
+    const startBtn = document.getElementById("btn-ob-start");
+    const n = obSelected.length;
+    if (n === 0) {
+      noteEl.textContent = "보관 공간을 1개 이상 선택해 주세요";
+      noteEl.classList.add("warn");
+      startBtn.disabled = true;
+    } else {
+      noteEl.textContent = "보관 공간 " + n + "곳 선택됨";
+      noteEl.classList.remove("warn");
+      startBtn.disabled = false;
+    }
+  }
+
+  function openOnboarding() {
+    obProfile = Object.assign({}, DEFAULT_PROFILE);
+    obCustomSpaces = [];
+    obSelected = DEFAULT_SELECTED_SPACE_IDS.slice();
+    document.getElementById("inp-ob-space").value = "";
+    syncOnboardingUI();
+    document.getElementById("onboard-backdrop").classList.add("open");
+  }
+
+  function closeOnboarding() {
+    document.getElementById("onboard-backdrop").classList.remove("open");
+  }
+
+  function addOnboardingSpace() {
+    const input = document.getElementById("inp-ob-space");
+    const val = input.value.trim();
+    if (!val) { input.focus(); return; }
+    const all = PRESET_SPACES.concat(obCustomSpaces);
+    const same = all.find(s => s.label === val);
+    if (same) {
+      if (obSelected.indexOf(same.id) === -1) obSelected.push(same.id);
+      input.value = "";
+      syncOnboardingUI();
+      return;
+    }
+    const id = "z_" + Date.now();
+    obCustomSpaces.push({ id: id, label: val, notice: "", custom: true });
+    obSelected.push(id);
+    input.value = "";
+    syncOnboardingUI();
+  }
+
+  function finishOnboarding() {
+    if (!obProfile || obSelected.length === 0) return;
+    const chosen = PRESET_SPACES.concat(obCustomSpaces)
+      .filter(s => obSelected.indexOf(s.id) !== -1)
+      .map(s => ({ id: s.id, label: s.label, notice: s.notice || "", custom: !!s.custom }));
+    if (!chosen.length) return;
+    localStorage.setItem(PROFILE_KEY, JSON.stringify(obProfile));
+    saveSpaces(chosen);
+    localStorage.setItem(ONBOARDING_KEY, "true");
+    activeTab = "food";
+    activeFilter = "all";
+    sessionStorage.setItem("ef_tab", activeTab);
+    sessionStorage.removeItem("ef_filter_food");
+    sessionStorage.removeItem("ef_filter_gear");
+    closeOnboarding();
+    render();
+    syncExpirations(true);
+  }
+
+  // 설정 → 처음 설정 다시 열기: 기존 데이터를 지우고 온보딩을 처음 상태로 다시 보여줘요.
+  function clearNoteData() {
+    try {
+      const remove = [PROFILE_KEY, ZONES_KEY, CUSTOM_KEY, SPACES_KEY, ONBOARDING_KEY];
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (k && k.indexOf(ITEM_PREFIX) === 0) remove.push(k);
+      }
+      remove.forEach(k => localStorage.removeItem(k));
+      sessionStorage.removeItem("ef_filter_food");
+      sessionStorage.removeItem("ef_filter_gear");
+    } catch (e) {}
+  }
+
+  document.querySelectorAll("#onboard-backdrop .step-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      if (!obProfile) return;
+      const role = btn.dataset.obRole;
+      const delta = parseInt(btn.dataset.delta, 10);
+      const min = role === "adults" ? 1 : 0;
+      obProfile[role] = Math.max(min, Math.min(10, (obProfile[role] || 0) + delta));
+      syncOnboardingUI();
+    });
+  });
+
+  document.querySelectorAll("#ob-days .day-pill").forEach(btn => {
+    btn.addEventListener("click", () => {
+      if (!obProfile) return;
+      obProfile.days = parseInt(btn.dataset.days, 10);
+      syncOnboardingUI();
+    });
+  });
+
+  document.getElementById("btn-ob-add-space").addEventListener("click", addOnboardingSpace);
+  document.getElementById("inp-ob-space").addEventListener("keydown", e => {
+    if (e.key === "Enter") { e.preventDefault(); addOnboardingSpace(); }
+  });
+  document.getElementById("btn-ob-start").addEventListener("click", finishOnboarding);
+
+  document.getElementById("btn-reopen-onboarding").addEventListener("click", () => {
+    document.getElementById("reset-confirm-backdrop").classList.add("open");
+  });
+  document.getElementById("reset-confirm-close").addEventListener("click", () => {
+    document.getElementById("reset-confirm-backdrop").classList.remove("open");
+  });
+  document.getElementById("btn-reset-cancel").addEventListener("click", () => {
+    document.getElementById("reset-confirm-backdrop").classList.remove("open");
+  });
+  document.getElementById("reset-confirm-backdrop").addEventListener("click", e => {
+    if (e.target.id === "reset-confirm-backdrop") e.target.classList.remove("open");
+  });
+  document.getElementById("btn-reset-confirm").addEventListener("click", () => {
+    document.getElementById("reset-confirm-backdrop").classList.remove("open");
+    closeSetup();
+    draftProfile = null;
+    clearNoteData();
+    activeTab = "food";
+    activeFilter = "all";
+    sessionStorage.setItem("ef_tab", activeTab);
+    openOnboarding();
+  });
+
   if (isNativeApp) {
     document.documentElement.dataset.native = "app";
     window.__bichukNotifyStatus = syncNotifyStatus;
@@ -1698,8 +2285,15 @@ html[data-native="app"] .native-only { display: block; }
 
   applyFontScale(loadFontScale());
   syncFontUI();
-  render();
-  syncExpirations(true);
+  if (!isSpaceMode() && !hasExistingNoteData()) {
+    // 신규 사용자: 저장된 설정·체크 데이터가 없으면 최초 실행 온보딩을 먼저 보여줘요.
+    // 기존 사용자(onboardingDone 이 있거나 ef_* 데이터가 있음)는 건너뛰고 바로 메인 화면으로 들어가요.
+    // 온보딩 중에는 뒤쪽 메인 목록을 그리지 않아 레거시 보관장소 이름조차 화면에 존재하지 않아요.
+    openOnboarding();
+  } else {
+    render();
+    syncExpirations(true);
+  }
   if ("serviceWorker" in navigator) {
     navigator.serviceWorker.register("./sw.js").catch(function(){});
   }
