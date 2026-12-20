@@ -18,6 +18,9 @@
     "android": {
       "package": "com.beready.bichuknote",
       "versionCode": 1,
+      "permissions": [
+        "android.permission.POST_NOTIFICATIONS"
+      ],
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#1C1E22"
@@ -36,6 +39,15 @@
             "image": "./assets/splash-icon.png",
             "backgroundColor": "#11100E"
           }
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/notification-icon.png",
+          "color": "#1C1E22",
+          "defaultChannel": "bichuk-expiry",
+          "enableRemoteNotifications": false
         }
       ]
     ]

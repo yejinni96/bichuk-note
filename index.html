@@ -635,6 +635,35 @@ html, body {
   cursor: pointer;
 }
 .font-pill.active { background: var(--accent); color: #FFFFFF; }
+/* 네이티브 앱(Expo WebView) 안에서만 보이는 유통기한 알림 설정 */
+.native-only { display: none; }
+html[data-native="app"] .native-only { display: block; }
+.notify-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: var(--fill);
+  border-radius: 12px;
+  padding: 12px;
+}
+.notify-status { font-size: .8125rem; line-height: 1.45; color: var(--ink-quiet); }
+.notify-status strong { color: var(--ink); }
+.notify-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.notify-btn {
+  appearance: none;
+  border: 0;
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 10px;
+  height: 40px;
+  padding: 0 10px;
+  font-family: inherit;
+  font-size: .84375rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.notify-btn.primary { background: var(--accent); color: #FFFFFF; }
+.notify-btn:active { opacity: .82; }
 .empty { text-align: center; padding: 28px 16px; font-size: .875rem; color: var(--ink-quiet); }
 
 @media (min-width: 640px) {
@@ -826,6 +855,17 @@ html, body {
       <div class="zone-add-row">
         <input class="input" id="inp-new-zone" type="text" placeholder="예: 현관 신발장, 다용도실">
         <button type="button" class="zone-add-btn" id="btn-add-zone">추가</button>
+      </div>
+    </div>
+
+    <div class="native-only" id="notify-section">
+      <label class="field-label">유통기한 알림</label>
+      <div class="notify-card">
+        <div class="notify-status" id="notify-status">알림 권한을 허용하면 유통기한 30일 전·7일 전 오전 9시에 이 기기로 알려드려요.</div>
+        <div class="notify-actions">
+          <button type="button" class="notify-btn primary" id="btn-notify-enable">알림 권한 요청</button>
+          <button type="button" class="notify-btn" id="btn-notify-test">테스트 알림 보내기</button>
+        </div>
       </div>
     </div>
 
@@ -1100,6 +1140,56 @@ html, body {
   let activeFilter = sessionStorage.getItem("ef_filter_" + activeTab) || "all";
   let editingId = null;
   let draftProfile = null;
+
+  // ── 네이티브 앱(Expo WebView) 유통기한 알림 브릿지 ───────────────────────────
+  // window.ReactNativeWebView 가 있는 앱 안에서만 동작합니다.
+  // 일반 브라우저(Safari/Chrome)에서는 아무 일도 하지 않고 기존과 완전히 동일하게 동작합니다.
+  const isNativeApp = !!(window.ReactNativeWebView && typeof window.ReactNativeWebView.postMessage === "function");
+  let lastExpirySyncSignature = "";
+
+  function postToNative(payload) {
+    if (!isNativeApp) return;
+    try {
+      window.ReactNativeWebView.postMessage(JSON.stringify(payload));
+    } catch (e) {}
+  }
+
+  function collectExpirationItems() {
+    const profile = loadProfile();
+    const items = getAllItems(profile, "food").concat(getAllItems(profile, "gear"));
+    return items
+      .filter(item => item.exp && /^\d{4}-\d{2}$/.test(item.exp))
+      .map(item => ({ id: item.id, name: item.name, exp: item.exp }));
+  }
+
+  function syncExpirations(force) {
+    if (!isNativeApp) return;
+    const items = collectExpirationItems();
+    const signature = JSON.stringify(items);
+    if (!force && signature === lastExpirySyncSignature) return;
+    lastExpirySyncSignature = signature;
+    postToNative({ type: "SYNC_EXPIRATIONS", items: items });
+  }
+
+  function syncNotifyStatus(status) {
+    const statusEl = document.getElementById("notify-status");
+    const enableBtn = document.getElementById("btn-notify-enable");
+    if (!statusEl || !status || typeof status !== "object") return;
+    if (status.message) {
+      statusEl.textContent = status.message;
+    } else if (status.granted) {
+      const count = status.scheduled || 0;
+      statusEl.innerHTML = "알림 <strong>켜짐</strong> · 예약 <strong>" + count + "개</strong>" +
+        (status.next ? " · 다음 " + status.next : " · 유통기한을 적은 품목이 생기면 자동 예약");
+    } else {
+      statusEl.textContent = status.canAskAgain === false
+        ? "알림 권한이 꺼져 있어요. 기기 설정에서 비축노트 알림을 허용해 주세요."
+        : "알림 권한을 허용하면 유통기한 30일 전·7일 전 오전 9시에 이 기기로 알려드려요.";
+    }
+    if (enableBtn) {
+      enableBtn.textContent = status.granted ? "알림 다시 확인" : "알림 권한 요청";
+    }
+  }
 
   function loadFontScale() {
     try {
@@ -1474,6 +1564,7 @@ html, body {
     syncFontUI();
     document.getElementById("inp-new-zone").value = "";
     document.getElementById("setup-backdrop").classList.add("open");
+    if (isNativeApp) postToNative({ type: "GET_NOTIFICATION_STATUS" });
   }
 
   function closeSetup() {
@@ -1556,6 +1647,7 @@ html, body {
     localStorage.setItem(PROFILE_KEY, JSON.stringify(draftProfile));
     closeSetup();
     render();
+    syncExpirations(true);
   });
 
   document.getElementById("btn-save").addEventListener("click", () => {
@@ -1579,6 +1671,7 @@ html, body {
     }
     closeSheet();
     render();
+    syncExpirations(true);
   });
 
   document.getElementById("btn-delete").addEventListener("click", () => {
@@ -1586,11 +1679,27 @@ html, body {
     saveState(editingId, { deleted: true });
     closeSheet();
     render();
+    syncExpirations(true);
   });
+
+  if (isNativeApp) {
+    document.documentElement.dataset.native = "app";
+    window.__bichukNotifyStatus = syncNotifyStatus;
+    document.getElementById("btn-notify-enable").addEventListener("click", () => {
+      postToNative({ type: "REQUEST_NOTIFICATION_PERMISSION" });
+    });
+    document.getElementById("btn-notify-test").addEventListener("click", () => {
+      postToNative({ type: "SEND_TEST_NOTIFICATION" });
+    });
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible") syncExpirations(false);
+    });
+  }
 
   applyFontScale(loadFontScale());
   syncFontUI();
   render();
+  syncExpirations(true);
   if ("serviceWorker" in navigator) {
     navigator.serviceWorker.register("./sw.js").catch(function(){});
   }
