@@ -435,6 +435,57 @@ html, body {
 .prompt-link:active { transform: scale(.98); }
 .prompt-link svg.glyph { width: 16px; height: 16px; }
 
+/* Coupang Partners */
+.affiliate-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.buy-chip {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--accent);
+  background: transparent;
+  color: var(--accent);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.buy-chip:hover, .buy-chip:active {
+  background: var(--accent);
+  color: #FFFFFF;
+}
+.buy-chip.quiet {
+  border-color: var(--rule);
+  color: var(--ink-quiet);
+  font-weight: 600;
+}
+.buy-chip.quiet:hover, .buy-chip.quiet:active {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #FFFFFF;
+}
+.buy-sub {
+  margin-top: 3px;
+  font-size: 11.5px;
+  color: var(--accent);
+  font-weight: 500;
+}
+
 /* Bottom Sheet */
 .sheet-backdrop {
   position: fixed;
@@ -606,6 +657,10 @@ html, body {
       </div>
     </header>
 
+    <div class="affiliate-bar" role="note">
+      <span>📢 이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</span>
+    </div>
+
     <section class="progress-strip">
       <div class="progress-row">
         <div class="progress-big"><span id="hero-done">0</span><span id="hero-total">/ 24개 준비됨 (0%)</span></div>
@@ -764,6 +819,51 @@ html, body {
     { id: "home_gear", label: "집 안 정전·단수 대비", tab: "gear", notice: "집에서 버틸 때 꼭 필요한 정전·화재·위생 대비 용품이에요." },
     { id: "pet_gear", label: "반려동물 대피 · 위생", tab: "gear", requiresPets: true, notice: "재난 시 낯선 소음에 놀라 달아날 수 있으니 이동장·리드줄·인식표를 한곳에 묶어두세요." }
   ];
+
+  // 쿠팡 파트너스 단축 URL (2026-12-20 쿠팡 파트너스 상품 링크 / 간편 링크에서 생성)
+  const COUPANG_FALLBACK_URL = "https://link.coupang.com/a/jDfGqPTzPg";
+  const COUPANG_LINKS = {
+    water_2l: {
+      label: "동원샘물 무라벨, 2L, 12개 (6,550원)",
+      url: "https://link.coupang.com/a/jDfqV58sfY"
+    },
+    water_500ml: {
+      label: "제주삼다수 그린 무라벨, 500ml, 20개 (9,580원)",
+      url: "https://link.coupang.com/a/jDfsGl2eia"
+    },
+    instant_rice: {
+      label: "햇반 백미밥, 210g, 24개 (26,600원)",
+      url: "https://link.coupang.com/a/jDfuaTyese"
+    },
+    tuna_can: {
+      label: "동원참치 라이트 스탠다드, 150g, 10개 (27,500원)",
+      url: "https://link.coupang.com/a/jDfvSOXuE0"
+    },
+    ham_can: {
+      label: "스팸 클래식, 10개, 200g (33,000원)",
+      url: "https://link.coupang.com/a/jDfxPKfT6i"
+    },
+    ramen: {
+      label: "신라면 120g, 20개 (15,760원)",
+      url: "https://link.coupang.com/a/jDfzdTZVg4"
+    },
+    energy_bar: {
+      label: "포스트 에너지바 액티브, 45g, 20개 (18,200원)",
+      url: "https://link.coupang.com/a/jDfAHKr3kG"
+    },
+    gear_battery: {
+      label: "보바 그립 22.5W 고속충전 보조배터리 20000mAh (44,900원)",
+      url: "https://link.coupang.com/a/jDfCc2wgPk"
+    },
+    gear_radio: {
+      label: "휴대용 다기능 비상라디오 재난라디오 자가발전 태양광 라디오 수동충전 라디오 자체안테나 재난 (24,290원)",
+      url: "https://link.coupang.com/a/jDfDQALr88"
+    },
+    gear_light: {
+      label: "제우스 최고등급 랜턴 후레쉬 손전등 해루질용, 1개 (39,900원)",
+      url: "https://link.coupang.com/a/jDfFjdnzBQ"
+    }
+  };
 
   const DEFAULT_ITEMS = [
     // FOOD TAB
@@ -1229,8 +1329,35 @@ html, body {
           info.appendChild(qtyEl);
         }
 
+        const cp = COUPANG_LINKS[item.id];
+        if (cp) {
+          const subBuy = document.createElement("div");
+          subBuy.className = "buy-sub";
+          subBuy.textContent = "추천 · " + cp.label;
+          info.appendChild(subBuy);
+        }
+
         const right = document.createElement("div");
         right.className = "row-right";
+        if (cp) {
+          const buyLink = document.createElement("a");
+          buyLink.className = "buy-chip";
+          buyLink.href = cp.url;
+          buyLink.target = "_blank";
+          buyLink.rel = "noopener noreferrer sponsored";
+          buyLink.textContent = "쿠팡 ↗";
+          buyLink.addEventListener("click", e => e.stopPropagation());
+          right.appendChild(buyLink);
+        } else {
+          const findLink = document.createElement("a");
+          findLink.className = "buy-chip quiet";
+          findLink.href = COUPANG_FALLBACK_URL;
+          findLink.target = "_blank";
+          findLink.rel = "noopener noreferrer sponsored";
+          findLink.textContent = "쿠팡 찾기 ↗";
+          findLink.addEventListener("click", e => e.stopPropagation());
+          right.appendChild(findLink);
+        }
         const expSt = getExpStatus(item.exp);
         if (expSt) {
           const pill = document.createElement("span");
@@ -1243,7 +1370,7 @@ html, body {
           pill.textContent = item.cycle;
           right.appendChild(pill);
         }
-        right.innerHTML += '<svg class="glyph chev" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg>';
+        right.insertAdjacentHTML("beforeend", '<svg class="glyph chev" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg>');
 
         body.appendChild(info);
         body.appendChild(right);
