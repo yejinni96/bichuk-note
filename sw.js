@@ -1,4 +1,4 @@
-const CACHE_NAME = 'bichuk-note-v8';
+const CACHE_NAME = 'bichuk-note-v9';
 const ASSETS = [
   './',
   './index.html',
