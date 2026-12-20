@@ -1,0 +1,43 @@
+{
+  "expo": {
+    "name": "비축노트",
+    "slug": "bichuk-note",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "icon": "./assets/icon.png",
+    "scheme": "bichuknote",
+    "ios": {
+      "bundleIdentifier": "com.beready.bichuknote",
+      "supportsTablet": false,
+      "buildNumber": "1",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
+    },
+    "android": {
+      "package": "com.beready.bichuknote",
+      "versionCode": 1,
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#1C1E22"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "plugins": [
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 280,
+          "resizeMode": "contain",
+          "backgroundColor": "#1C1E22",
+          "dark": {
+            "image": "./assets/splash-icon.png",
+            "backgroundColor": "#11100E"
+          }
+        }
+      ]
+    ]
+  }
+}
