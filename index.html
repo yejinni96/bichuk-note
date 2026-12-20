@@ -20,18 +20,26 @@
   2. Ruled household notebook with tabbed dividers (cream paper, deep ink, index-tab stickers)
   3. Corkboard pinned index cards
   Chosen: #2 Ruled household notebook — matches "비축노트" & everyday family prep without feeling militaristic.
-  Ground: warm desk/cover #E8E3D9 (dark #12110F); Paper sheet #FCFBF7 (dark #1D1C19); Ink #1E242B; Accent ink #234E70.
+  v6 palette: matte black + warm brown + ivory (matches the matte black diary icon).
+  Light: desk #E8E3D9, paper #FCFBF7, ink #1C1E22, accent (brown text) #8A6240, solid fill #1C1E22 on #FAF8F4.
+  Dark: desk #11100E, paper #1C1B18, ink #F2EFE9, accent (sand text) #C49A74, solid fill #C49A74 on #1C1E22.
 */
 :root {
   --desk: #E8E3D9;
   --paper: #FCFBF7;
   --tab-off: #DED8CC;
-  --ink: #1E242B;
+  --ink: #1C1E22;
   --ink-quiet: #6A665E;
   --ink-faint: #A49E93;
   --rule: rgb(120 110 95 / .16);
-  --accent: #234E70;
-  --accent-soft: rgb(35 78 112 / .10);
+  --accent: #8A6240;
+  --accent-soft: rgb(138 98 64 / .10);
+  --accent-ink: #FAF8F4;
+  --solid: #1C1E22;
+  --solid-ink: #FAF8F4;
+  --banner-bg: #EFECE5;
+  --banner-border: #DFD9CE;
+  --banner-ink: #6E4E33;
   --red: #C83E3B;
   --amber: #B97200;
   --green: #1E7A50;
@@ -42,12 +50,18 @@
     --desk: #11100E;
     --paper: #1C1B18;
     --tab-off: #272521;
-    --ink: #EFECE6;
+    --ink: #F2EFE9;
     --ink-quiet: #A59F94;
     --ink-faint: #6D685F;
     --rule: rgb(255 248 235 / .11);
-    --accent: #7AB0DE;
-    --accent-soft: rgb(122 176 222 / .15);
+    --accent: #C49A74;
+    --accent-soft: rgb(196 154 116 / .16);
+    --accent-ink: #1C1E22;
+    --solid: #C49A74;
+    --solid-ink: #1C1E22;
+    --banner-bg: #2A2622;
+    --banner-border: #3A342E;
+    --banner-ink: #E4C9AC;
     --red: #FF7570;
     --amber: #F5AA36;
     --green: #45C98A;
@@ -155,8 +169,8 @@ html, body {
   transition: transform 120ms ease-out;
 }
 .ink-btn.primary {
-  background: var(--accent);
-  color: #FFFFFF;
+  background: var(--solid);
+  color: var(--solid-ink);
 }
 .ink-btn:active { transform: scale(.96); }
 .ink-btn svg.glyph { width: 14px; height: 14px; }
@@ -205,7 +219,7 @@ html, body {
 }
 .bar-fill {
   height: 100%;
-  background: var(--accent);
+  background: var(--solid);
   border-radius: 999px;
   transition: width 220ms ease-out;
 }
@@ -340,9 +354,9 @@ html, body {
 }
 .check-hit:active .box { transform: scale(.88); }
 .box.checked {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: #FFFFFF;
+  background: var(--solid);
+  border-color: var(--solid);
+  color: var(--solid-ink);
 }
 .box svg.glyph { width: 13px; height: 13px; display: none; }
 .box.checked svg.glyph { display: block; }
@@ -431,8 +445,8 @@ html, body {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  background: var(--accent);
-  color: #FFFFFF;
+  background: var(--solid);
+  color: var(--solid-ink);
   text-decoration: none;
   border-radius: 12px;
   height: 48px;
@@ -449,8 +463,9 @@ html, body {
   gap: 8px;
   padding: 9px 12px;
   border-radius: 10px;
-  background: var(--accent-soft);
-  color: var(--accent);
+  background: var(--banner-bg);
+  border: 1px solid var(--banner-border);
+  color: var(--banner-ink);
   font-size: .78125rem;
   font-weight: 600;
   line-height: 1.4;
@@ -474,7 +489,7 @@ html, body {
 }
 .buy-chip:hover, .buy-chip:active {
   background: var(--accent);
-  color: #FFFFFF;
+  color: var(--accent-ink);
 }
 .buy-chip.quiet {
   border-color: var(--rule);
@@ -484,7 +499,7 @@ html, body {
 .buy-chip.quiet:hover, .buy-chip.quiet:active {
   border-color: var(--accent);
   background: var(--accent);
-  color: #FFFFFF;
+  color: var(--accent-ink);
 }
 .buy-sub {
   margin-top: 3px;
@@ -578,7 +593,7 @@ html, body {
   font-weight: 600;
   cursor: pointer;
 }
-.day-pill.active { background: var(--accent); color: #FFFFFF; }
+.day-pill.active { background: var(--solid); color: var(--solid-ink); }
 .zone-add-row { display: flex; gap: 8px; }
 .zone-add-btn {
   appearance: none;
@@ -599,8 +614,8 @@ html, body {
   flex: 1;
   appearance: none;
   border: 0;
-  background: var(--accent);
-  color: #FFFFFF;
+  background: var(--solid);
+  color: var(--solid-ink);
   border-radius: 10px;
   height: 46px;
   font-family: inherit;
@@ -634,7 +649,7 @@ html, body {
   font-weight: 600;
   cursor: pointer;
 }
-.font-pill.active { background: var(--accent); color: #FFFFFF; }
+.font-pill.active { background: var(--solid); color: var(--solid-ink); }
 /* 네이티브 앱(Expo WebView) 안에서만 보이는 유통기한 알림 설정 */
 .native-only { display: none; }
 html[data-native="app"] .native-only { display: block; }
@@ -662,7 +677,7 @@ html[data-native="app"] .native-only { display: block; }
   font-weight: 600;
   cursor: pointer;
 }
-.notify-btn.primary { background: var(--accent); color: #FFFFFF; }
+.notify-btn.primary { background: var(--solid); color: var(--solid-ink); }
 .notify-btn:active { opacity: .82; }
 .empty { text-align: center; padding: 28px 16px; font-size: .875rem; color: var(--ink-quiet); }
 
