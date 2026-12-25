@@ -1427,16 +1427,30 @@ html[data-native="app"] .native-only { display: block; }
       }
     },
     {
-      id: "ors_powder", tab: "food", name: "이온음료 가루 · 경구수액제(ORS)", zone: "piano", cycle: "1~2년",
+      id: "ors_powder", tab: "food", name: "경구수액제 (ORS)", zone: "piano", cycle: "1~2년",
+      rec: "베투키 비타 ORS 복숭아맛 30포 · 참고 30,560원",
+      note: "탈수·장염·고열 대비 최우선",
       calc: p => {
-        const box = Math.max(1, Math.ceil(p.days / 7));
-        return "가루 " + box + "박스 · ORS " + (p.infants + p.kids + 2) + "팩";
+        const people = (p.adults || 0) + (p.kids || 0) + (p.infants || 0);
+        const boxes = Math.max(1, Math.ceil(people / 4));
+        return boxes + "박스 (30포 · 분말 스틱 · 1포=물 250ml)";
       }
     },
     {
-      id: "kids_vitamins", tab: "food", name: "유아용 종합비타민 · 비타민C", zone: "piano", cycle: "1~2년",
+      id: "kids_vitamins", tab: "food", name: "어린이 츄어블 멀티비타민", zone: "piano", cycle: "1~2년",
       requiresChildren: true,
-      calc: () => "각 1통"
+      rec: "종근당건강 키즈 멀티비타민 미네랄 60정 · 참고 15,900원",
+      note: "젤리 X · 물 없이 씹어 먹는 정제 · 만 3세 전후는 완전히 씹어 삼키는지 확인",
+      calc: p => {
+        const kids = Math.max(1, (p.kids || 0) + (p.infants || 0));
+        return kids + "통 (60정 · 1일 1정 · 아이 1명당 1통)";
+      }
+    },
+    {
+      id: "vitc_adult", tab: "food", name: "성인용 비타민 C (츄어블)", zone: "piano", cycle: "1~2년",
+      rec: "고려은단 쏠라C 정 레몬맛 80정 · 참고 6,550원",
+      note: "물 없이 씹어 먹는 개별포장",
+      calc: p => Math.max(1, p.adults || 0) + "통 (80정 · 성인 1명당 1통)"
     },
     {
       id: "kids_meds", tab: "food", name: "상비약 세트 (해열제·지사제·소독약)", zone: "piano", cycle: "1~2년",
@@ -1726,8 +1740,8 @@ html[data-native="app"] .native-only { display: block; }
     cup_porridge: "food", laver: "food",
     kids_snacks: "snack", energy_bar: "snack",
     instant_rice: "food", tuna_can: "food", ham_can: "food", jangjorim_can: "food",
-    fruit_corn_can: "food", nuts_pb: "food", ors_powder: "care", kids_vitamins: "snack",
-    kids_meds: "care", butane_burner: "home",
+    fruit_corn_can: "food", nuts_pb: "food", ors_powder: "care", kids_vitamins: "care",
+    vitc_adult: "care", kids_meds: "care", butane_burner: "home",
     nurungji_biscuit: "light", ramen: "light", disposables: "light",
     wet_wipes: "nonfood", water_bag: "nonfood",
     gear_battery: "evac", gear_light: "evac", gear_radio: "evac", gear_docs: "evac",
@@ -1817,7 +1831,7 @@ html[data-native="app"] .native-only { display: block; }
       return Object.assign({}, def, {
         checked: !!st.checked,
         exp: st.exp || "",
-        note: st.note || "",
+        note: st.note !== undefined ? st.note : (def.note || ""),
         name: st.name || def.name,
         qty: st.customQty !== undefined && st.customQty !== "" ? st.customQty : autoQty,
         customQty: st.customQty || "",
@@ -2046,6 +2060,11 @@ html[data-native="app"] .native-only { display: block; }
           subBuy.className = "buy-sub";
           subBuy.textContent = "추천 · " + cp.label;
           info.appendChild(subBuy);
+        } else if (item.rec) {
+          const subRec = document.createElement("div");
+          subRec.className = "buy-sub";
+          subRec.textContent = "추천 · " + item.rec;
+          info.appendChild(subRec);
         }
 
         const right = document.createElement("div");
